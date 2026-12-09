@@ -1,7 +1,7 @@
 python-inject changes
 =====================
 
-### Unreleased
+### 5.6.0 (2026-12-09)
 - Drop Python 3.10 support (end of life). Minimum supported version is now 3.11.
 - Add Python 3.15 support.
 
