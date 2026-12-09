@@ -16,7 +16,7 @@ Dependency injection the python way, the good way.
 
 | Python  | Inject Version |
 |---------|----------------|
-| 3.11+   | unreleased     |
+| 3.11+   | 5.6            |
 | 3.10    | 5.5            |
 | 3.9     | 5.0 - 5.4      |
 | 3.6-3.8 | 4.1+, < 5.0    |
@@ -32,7 +32,7 @@ pip install inject
 ```
 
 ## Autoparams example
-`@inject.autoparams` returns a decorator which automatically injects arguments into a function 
+`@inject.autoparams` returns a decorator which automatically injects arguments into a function
 that uses type annotations.
 
 ```python
@@ -41,7 +41,7 @@ def refresh_cache(cache: RedisCache, db: DbInterface):
     pass
 ```
 
-There is an option to specify which arguments we want to inject without attempts of 
+There is an option to specify which arguments we want to inject without attempts of
 injecting everything:
 
 ```python
@@ -124,8 +124,8 @@ bar("world")
 
 
 ## Context managers
-Binding a class to an instance of a context manager (through `bind` or `bind_to_constructor`) 
-or to a function decorated as a context manager leads to the context manager to be used as is, 
+Binding a class to an instance of a context manager (through `bind` or `bind_to_constructor`)
+or to a function decorated as a context manager leads to the context manager to be used as is,
 not via with statement.
 
 ```python
@@ -160,7 +160,7 @@ def example(conn: MockConnection, file: MockFile):
 
 
 ## Usage with Django
-Django can load some modules multiple times which can lead to 
+Django can load some modules multiple times which can lead to
 `InjectorException: Injector is already configured`. You can use `configure(once=True)` which
 is guaranteed to run only once when the injector is absent:
 ```python
@@ -187,7 +187,7 @@ class MyTest(unittest.TestCase):
 <!-- fmt: on -->
 
 ## Composable configurations
-You can reuse configurations and override already registered dependencies to fit the needs 
+You can reuse configurations and override already registered dependencies to fit the needs
 in different environments or specific tests.
 ```python
 def base_config(binder):
@@ -221,7 +221,7 @@ redis = RedisCache(address="localhost:1234")
 def config(binder):
     binder.bind(Cache, redis)
 ```
-    
+
 **Constructor** bindings create a singleton on injection:
 
 ```python
@@ -275,7 +275,7 @@ Sometimes runtime binding leads to unexpected behaviour.  Say if you forget
 to bind an instance to a class, `inject` will try to implicitly instantiate it.
 
 If an instance is unintentionally created with default arguments it may lead to
-hard-to-debug bugs.  To disable runtime binding and make sure that only 
+hard-to-debug bugs.  To disable runtime binding and make sure that only
 explicitly bound instances are injected, pass `bind_in_runtime=False` to `inject.configure`.
 
 In this case `inject` immediately raises `InjectorException` when the code
@@ -297,11 +297,11 @@ inject.configure(lambda binder: \
 ## Why no scopes?
 I've used Guice and Spring in Java for a lot of years, and I don't like their scopes.
 `python-inject` by default creates objects as singletons. It does not need a prototype scope
-as in Spring or NO_SCOPE as in Guice because `python-inject` does not steal your class 
+as in Spring or NO_SCOPE as in Guice because `python-inject` does not steal your class
 constructors. Create instances the way you like and then inject dependencies into them.
 
 Other scopes such as a request scope or a session scope are fragile, introduce high coupling,
-and are difficult to test. In `python-inject` write custom providers which can be thread-local, 
+and are difficult to test. In `python-inject` write custom providers which can be thread-local,
 request-local, etc.
 
 For example, a thread-local current user provider:
